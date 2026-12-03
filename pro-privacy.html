@@ -14,11 +14,12 @@
     <nav aria-label="Information"><a href="index.html">Home</a><a href="pro-support.html">Support</a><a href="#chinese" lang="zh-Hans">中文版</a></nav>
   </header>
   <h1>Minimalist AI Pro Privacy Policy</h1>
-  <p class="muted">Effective October 29, 2026</p>
+  <p class="muted">Effective December 3, 2026</p>
   <p>Minimalist AI Pro ("Minimalist Pro") is developed by Luo Hanjun. It runs compatible AI models on your own device. It is a separate app from Minimalist AI and does not read or migrate that app's chats, models, settings or purchases.</p>
 
   <h2>Local processing</h2>
-  <p>Chat, image generation, file transcription and speech run on your device. The app has no advertising, analytics, tracking, remote logging, cloud AI model service or Minimalist account. Your prompts, chats, attachments, generated images, transcripts and generated audio are not sent to the developer.</p>
+  <p>Chat, image generation, file transcription and speech run on your device. The app has no advertising, analytics, tracking, remote logging or Minimalist account, and it uses no cloud AI service unless you add one yourself (see Model servers below). Your prompts, chats, attachments, generated images, transcripts and generated audio are not sent to the developer.</p>
+  <p>The app offers chat titles and on-device model names to Shortcuts and Siri so you can choose them, and Ask answers with the model on this device. Apple Foundation Models run on this device through Apple Intelligence, and nothing is sent to the developer.</p>
 
   <h2>What the app stores on your device</h2>
   <p>Inside its own app container the app stores: downloaded or imported models; chats and their attachments; separate drafts and settings for the chat, image and audio workspaces; custom backgrounds (a resized copy without location or other photo metadata) and appearance settings; image prompts, parameters, generated PNG files and image history; local copies of imported audio or video sound tracks, transcripts and their source file names; and generated WAV files with their voice, language, creation time and a short text preview.</p>
@@ -26,17 +27,18 @@
   <h2>Downloads and other network connections</h2>
   <p>The app connects to the internet only when you start one of these actions:</p>
   <ul>
-    <li><strong>Model downloads.</strong> Recommended models are downloaded from the source shown in the app (currently Hugging Face, including Apple's Core ML Stable Diffusion repositories). If you turn on Settings &gt; Downloads &gt; Use China Mainland Download Mirror (on by default when the device's region or time zone is mainland China), Hugging Face downloads come from the same repositories on ModelScope (modelscope.cn) instead, except MiniCPM-V 4.7 packages, which have no mainland China source; a download link that ModelScope cannot serve keeps its original address. Recommended files are still checked against their pinned sizes and checksums. If you enter your own download address, the app connects to that public HTTPS address. Downloads contain model data only, never executable engine code.</li>
+    <li><strong>Model downloads.</strong> Recommended models are downloaded from the source shown in the app (currently Hugging Face, including Apple's Core ML Stable Diffusion repositories). If you turn on Settings &gt; Downloads &gt; Use China Mainland Download Mirror (on by default when the device's region or time zone is mainland China), Hugging Face downloads come from the same repositories on ModelScope (modelscope.cn) instead, except MiniCPM-V 4.7 packages, which have no mainland China source; a download link that ModelScope cannot serve keeps its original address. Recommended files are still checked against their pinned sizes and checksums. If you enter your own download address, the app connects to that public HTTPS address. When you search for models, the app sends your query over HTTPS to Hugging Face, or to ModelScope if the China Mainland Download Mirror is enabled. Files are downloaded over HTTPS from the selected service and its content delivery network. For restricted repositories, the Hugging Face token is stored in this device’s Keychain and sent only to Hugging Face. Downloads contain model data only, never executable engine code.</li>
     <li><strong>Apple language resources.</strong> On-device transcription may ask the operating system to download Apple speech resources for a language.</li>
+    <li><strong>Model servers you add.</strong> In Settings &gt; Model Servers you can add a server on your own network (for example LM Studio, Ollama or llama.cpp) or a cloud service with an OpenAI-compatible API (for example OpenAI, DeepSeek or Gemini). The app connects to a server only when you add, refresh or use it. When you chat with one of its models, the messages of that chat, the text and images of their attachments, the results of the app's tools in that chat, the names and instructions you set and the server's API key are sent to that server, which handles them under its own policy; no other chats and no files you did not attach are sent, and the developer receives none of it. A server on your own network keeps them on your network. Before your first chat with a cloud server's models, the app asks for your permission in a sheet that names the provider, its host and what is sent; it asks again when the server's host changes, and you can revoke the permission in Settings &gt; Model Servers. By default, Google keeps Gemini API requests from paid projects created since October 26, 2026 for 55 days, including requests from this app; you can turn this off under Logs and Datasets in Google AI Studio. Plain http is accepted only for servers on your local network, on this device or on a private VPN; any other server must use https. API keys are kept in the device's Keychain, only on that device, and are sent only to their server.</li>
     <li><strong>Links you open</strong>, such as model source or license pages.</li>
   </ul>
   <p>These hosts and network providers can process ordinary connection information, such as your IP address, under their own privacy policies. The developer does not receive it.</p>
 
   <h2>Photos, files and microphone</h2>
-  <p>You choose photos and files through Apple's system pickers, paste or drag and drop. The app does not access your microphone and does not record audio. It asks for permission to add to your photo library only when you choose to save a generated image there; it does not read your existing photos for that.</p>
+  <p>You choose photos and files through Apple's system pickers, paste or drag and drop. The chat composer uses the microphone only when you start dictation. Speech is recognized on this device. The temporary audio is deleted after dictation or cancellation, and the text goes into your draft. The app asks for permission to add to your photo library only when you choose to save a generated image there; it does not read your existing photos for that.</p>
 
   <h2>Local tools</h2>
-  <p>If you turn on the JS Tool or Py Tool, programs written by the model run in isolated local runtimes on your device: a fresh WebKit worker for JavaScript and a bundled pocketpy interpreter for Python. They have no access to your files, network, other apps or app data, and nothing is uploaded.</p>
+  <p>If you turn on the JS Tool or Py Tool, programs written by the model run in isolated local runtimes on your device: a fresh WebKit worker for JavaScript and a bundled pocketpy interpreter for Python. They have no access to your files, network, other apps or app data, and the runtimes upload nothing; if the chat uses a model from a model server you added, the tools' results are sent to that server with the chat (see Model servers above).</p>
 
   <h2>Image generation safety</h2>
   <p>Generated images are always checked by a safety checker before they are shown or saved, and results it flags are discarded. The official Stable Diffusion 1.4 model is used under the CreativeML OpenRAIL-M license, which you accept before downloading it. If you import another Core ML model, you confirm that you may use it under its own license.</p>
@@ -48,7 +50,11 @@
   <p>Minimalist AI Pro is a one-time paid download from the App Store. Apple handles payment and distribution. After installation the app does not need an online check to unlock its features.</p>
 
   <h2>Retention and deletion</h2>
-  <p>You can delete chats, models and generated audio in the app. Image and transcript history currently has no in-app delete button; deleting the app removes it. On iPhone and iPad, deleting the app normally removes its data, while offloading keeps it. On Mac, deleting the app may leave data behind. Device backups made by your Apple devices may include app data according to your settings; model and partial-download folders are excluded from backup unless you turn on Settings &gt; Downloads &gt; Include Models in Backups (iPhone and iPad), which adds finished models, not partial downloads, to backups and to the transfer to a new device. Copies you export or share are managed where you put them.</p>
+  <p>You can delete chats and models, clear generated-image history and its in-app PNG files, and delete generated WAV audio individually or all at once. Clearing these generated histories removes the corresponding in-app records and files, not your drafts, settings, models, imported source files or transcripts. Deleting a model also keeps generated results. Deleted chats and their attachments stay on this device in Recently Deleted for 30 days and are then removed for good; Delete Now removes them at once.</p>
+  <p>To recover a chat history that can't be read, the app keeps up to 24 hourly, 7 daily and 4 weekly backups of it on this device. If you restore one, or start a new history instead, the history that could not be read is set aside on the device for 28 days. That copy may be removed earlier when a chat in it is permanently deleted. A chat in Recently Deleted is still in these backups; when it is deleted for good, with Delete Now or after its 30 days, it is also removed from every backup and from a set-aside history (if the app closes before that finishes, it finishes at the next launch). A deleted chat therefore stays in a backup for at most those 30 days. The backups and a set-aside history are left out of device backups.</p>
+  <p>Clear Workspace is separate: it clears only the current image or audio draft and, in transcription mode, the local copy of the selected input. It keeps saved histories and settings. You can delete transcripts individually or all at once in the audio workspace.</p>
+  <p>If file cleanup is interrupted or fails, files may remain pending cleanup even after records leave the visible history. Image cleanup can be retried from the image workspace; audio cleanup is retried when the app next accesses its generated-audio storage. These actions do not remove external originals or copies already saved, exported or shared elsewhere.</p>
+  <p>On iPhone and iPad, deleting the app normally removes its data, while offloading keeps it. On Mac, deleting the app may leave data behind. Device backups made by your Apple devices may include app data according to your settings; model and partial-download folders are excluded from backup unless you turn on Settings &gt; Downloads &gt; Include Models in Backups (iPhone and iPad), which adds finished models, not partial downloads, to backups and to the transfer to a new device. External originals, exports, shared copies and system backups must be managed separately.</p>
   <p>To ask for deletion of emails you sent to the developer, write to <a href="mailto:Minimalist.AI@outlook.com">Minimalist.AI@outlook.com</a>. Those copies will be deleted unless they must be kept under a collaboration agreement or applicable law.</p>
 
   <h2>Children</h2>
@@ -59,35 +65,41 @@
 
   <section id="chinese" class="translation" lang="zh-Hans">
     <h1>Minimalist AI Pro 隐私政策</h1>
-    <p class="muted">生效日期：2026 年 10 月 29 日</p>
-    <p>Minimalist AI Pro（桌面名称 Minimalist Pro）由 Luo Hanjun 开发，在你自己的设备上运行兼容的 AI 模型。它是独立于 Minimalist AI 的另一个 App，不会读取或迁移原版的会话、模型、设置或购买记录。</p>
+    <p class="muted">生效日期：2026 年 12 月 3 日</p>
+    <p>Minimalist AI Pro（桌面名称 Minimalist Pro）由 Luo Hanjun 开发，在你自己的设备上运行兼容的 AI 模型。它是独立于 Minimalist AI 的另一个 App，不会读取或迁移原版的聊天、模型、设置或购买记录。</p>
     <h2>本地处理</h2>
-    <p>聊天、图片生成、文件转写和朗读都在你的设备上完成。App 没有广告、分析统计、追踪、远程日志、云端 AI 模型服务或账号系统。你的提示词、会话、附件、生成的图片、转写文本和生成的音频都不会发送给开发者。</p>
+    <p>聊天、图片生成、文件转写和朗读都在你的设备上完成。App 没有广告、分析统计、追踪、远程日志或账号系统；除非你自己添加，否则不使用任何云端 AI 服务（见下文“你添加的模型服务器”）。你的提示词、聊天、附件、生成的图片、转写文本和生成的音频都不会发送给开发者。</p>
+    <p>App 会向系统的快捷指令和 Siri 提供聊天标题和本机模型名称供你选择，“询问”使用本机模型回答。Apple 基础模型通过 Apple 智能在本机运行，不会向开发者发送任何内容。</p>
     <h2>设备上保存的内容</h2>
-    <p>App 在自己的容器内保存：下载或导入的模型；会话及其附件；聊天、图片、声音三个工作区各自的草稿和设置；自定义背景（去除位置等照片元数据后缩放的副本）和外观设置；图片提示词、参数、生成的 PNG 和图片历史；导入的音频或视频音轨的本地副本、转写文本及其来源文件名；以及生成的 WAV 文件及其声音、语言、创建时间和一段文字预览。</p>
+    <p>App 在自己的容器内保存：下载或导入的模型；聊天及其附件；聊天、图片、声音三个工作区各自的草稿和设置；自定义背景（去除位置等照片元数据后缩放的副本）和外观设置；图片提示词、参数、生成的 PNG 和图片历史；导入的音频或视频音轨的本地副本、转写文本及其来源文件名；以及生成的 WAV 文件及其声音、语言、创建时间和一段文字预览。</p>
     <h2>下载和其他网络连接</h2>
     <p>App 只在你主动执行以下操作时联网：</p>
     <ul>
-      <li><strong>下载模型。</strong>推荐模型从 App 中标明的来源下载（目前为 Hugging Face，包括 Apple 的 Core ML Stable Diffusion 仓库）。如果你开启“设置 &gt; 下载 &gt; 使用中国大陆下载通道”（设备地区或时区为中国大陆时默认开启），来自 Hugging Face 的下载会改由魔搭社区（ModelScope，modelscope.cn）上的相同仓库提供，MiniCPM-V 4.7 模型包暂无国内来源，仍从 Hugging Face 下载；魔搭社区没有的下载链接仍使用原地址。推荐文件仍按固定的大小和校验值核对。如果你自己输入下载地址，App 会连接该公开 HTTPS 地址。下载的只是模型数据，不包含可执行的引擎代码。</li>
+      <li><strong>下载模型。</strong>推荐模型从 App 中标明的来源下载（目前为 Hugging Face，包括 Apple 的 Core ML Stable Diffusion 仓库）。如果你开启“设置 &gt; 下载 &gt; 使用中国大陆下载通道”（设备地区或时区为中国大陆时默认开启），来自 Hugging Face 的下载会改由魔搭社区（ModelScope，modelscope.cn）上的相同仓库提供，MiniCPM-V 4.7 模型包暂无国内来源，仍从 Hugging Face 下载；魔搭社区没有的下载链接仍使用原地址。推荐文件仍按固定的大小和校验值核对。如果你自己输入下载地址，App 会连接该公开 HTTPS 地址。搜索模型时，App 会通过 HTTPS 将搜索词发送给 Hugging Face，开启中国大陆下载通道时则发送给魔搭社区。文件通过 HTTPS 从所选服务及其内容分发网络下载。如需访问受限的仓库，Hugging Face 令牌保存在此设备的钥匙串中，只会发送给 Hugging Face。下载的只是模型数据，不包含可执行的引擎代码。</li>
       <li><strong>Apple 语言资源。</strong>本地转写可能请求系统下载某种语言的 Apple 语音资源。</li>
+      <li><strong>你添加的模型服务器。</strong>你可以在“设置 &gt; 模型服务器”中添加你自己网络中的服务器（例如 LM Studio、Ollama 或 llama.cpp），或兼容 OpenAI 接口的云端服务（例如 OpenAI、DeepSeek 或 Gemini）。只有在你添加、刷新或使用服务器时，App 才会连接该服务器。用它的模型聊天时，App 会把该聊天中的消息、附件的文字和图片、该聊天中 App 工具的结果、你设置的名字和指令，以及这个服务器的 API 密钥发送到该服务器，由其按自身政策处理；App 不会发送其他聊天或你没有附加的文件，开发者也不会收到其中任何内容。你自己网络中的服务器只在你的网络内处理这些内容。首次用云端服务器的模型聊天前，App 会先在一个说明页中列出提供方、其主机和会发送的内容，征求你的同意；服务器的主机变更时会再次询问，你也可以在“设置 &gt; 模型服务器”中撤销同意。Google 默认将 2026 年 10 月 26 日起创建的付费项目的 Gemini API 请求（包括本 App 的请求）保留 55 天，你可以在 Google AI Studio 的 Logs and Datasets 中关闭。只有你局域网中、本机上或私有 VPN 中的服务器可以使用普通 http，其他服务器必须使用 https。API 密钥只保存在本设备的钥匙串中，并且只发送给对应的服务器。</li>
       <li><strong>你打开的链接</strong>，例如模型来源或许可页面。</li>
     </ul>
     <p>这些网站和网络服务商可能按各自的隐私政策处理 IP 地址等一般连接信息，开发者不会收到这些信息。</p>
     <h2>照片、文件和麦克风</h2>
-    <p>照片和文件由你通过 Apple 系统选择器、粘贴或拖放提供。App 不使用麦克风，也不录音。只有当你选择把生成的图片存入照片图库时，App 才会请求添加照片的权限，且不会因此读取你已有的照片。</p>
+    <p>照片和文件由你通过 Apple 系统选择器、粘贴或拖放提供。只有你在聊天输入区开启听写时，App 才会使用麦克风。语音在本机识别，听写结束或取消后删除临时录音，文字放入草稿。只有当你选择把生成的图片存入照片图库时，App 才会请求添加照片的权限，且不会因此读取你已有的照片。</p>
     <h2>本地工具</h2>
-    <p>如果你开启 JS Tool 或 Py Tool，模型编写的程序会在设备上的隔离环境中运行：JavaScript 在全新的 WebKit Worker 中，Python 在内置的 pocketpy 解释器中。它们无法访问你的文件、网络、其他 App 或 App 数据，也不会上传任何内容。</p>
+    <p>如果你开启 JS Tool 或 Py Tool，模型编写的程序会在设备上的隔离环境中运行：JavaScript 在全新的 WebKit Worker 中，Python 在内置的 pocketpy 解释器中。它们无法访问你的文件、网络、其他 App 或 App 数据，运行环境本身不会上传任何内容；如果该聊天使用你添加的模型服务器中的模型，工具结果会随聊天发送到该服务器（见上文“你添加的模型服务器”）。</p>
     <h2>图片生成安全</h2>
     <p>生成的图片在显示或保存前都会经过安全检查，被标记的结果会被丢弃。官方 Stable Diffusion 1.4 模型按 CreativeML OpenRAIL-M 许可使用，你在下载前需要同意该许可。如果你导入其他 Core ML 模型，需要确认你有权按其许可使用。</p>
     <h2>联系开发者</h2>
-    <p>App 可以为邀请合作或报告问题准备一封邮件，收件人为 <a href="mailto:LuoHanjun@u.nus.edu">LuoHanjun@u.nus.edu</a>，抄送 <a href="mailto:Minimalist.AI@outlook.com">Minimalist.AI@outlook.com</a>。只有你自己在 Apple 邮件或你的邮件 App 中发送后才会发出。发送后，开发者会收到邮件服务显示的你的姓名和邮箱、邮件内容以及你选择的附件。开发者本人处理这些邮件，仅用于回复、排查问题和沟通合作，不用于广告、画像或 AI 训练。请不要包含密码或机密内容。草稿和投递由你的邮件服务按其设置处理。</p>
+    <p>App 可以为邀请、合作或问题报告准备一封邮件，收件人为 <a href="mailto:LuoHanjun@u.nus.edu">LuoHanjun@u.nus.edu</a>，抄送 <a href="mailto:Minimalist.AI@outlook.com">Minimalist.AI@outlook.com</a>。只有你自己在 Apple 邮件或你的邮件 App 中发送后才会发出。发送后，开发者会收到邮件服务显示的你的姓名和邮箱、邮件内容以及你选择的附件。开发者本人处理这些邮件，用于回复、排查问题和沟通合作，不用于广告、画像或 AI 训练。请不要包含密码或机密内容。草稿和投递由你的邮件服务按其设置处理。</p>
     <h2>购买</h2>
     <p>Minimalist AI Pro 是在 App Store 一次性付费下载的 App，付款和分发由 Apple 处理。安装后无需联网验证即可使用全部功能。</p>
     <h2>保留与删除</h2>
-    <p>你可以在 App 中删除会话、模型和生成的音频。图片和转写历史目前没有 App 内删除按钮，删除 App 会一并删除。在 iPhone 和 iPad 上删除 App 通常会删除其数据，卸载（Offload）则会保留。在 Mac 上删除 App 可能会留下数据。设备备份可能按你的设置包含 App 数据；模型和未完成下载的文件夹默认不会进入备份；如果你在 iPhone 或 iPad 上开启“设置 &gt; 下载 &gt; 备份和换机时包含模型”，已下载完成的模型（不含未完成的下载）会进入备份，并在换新设备时一起迁移。你导出或分享的副本由其所在位置管理。</p>
+    <p>你可以删除聊天和模型，清空生成图片历史及对应的 App 内 PNG 文件，并逐条删除或清空生成的 WAV 音频。清理这些生成历史会移除相应的 App 内记录和文件，但不会清除草稿、设置、模型、导入原文件或转写记录；删除模型也不会删除已生成的结果。删除的聊天及其附件会在本机“最近删除”中保留 30 天，之后永久移除；选择“立即删除”会马上移除。</p>
+    <p>为了在聊天历史无法读取时将其恢复，App 会在本机保留最多 24 个每小时、7 个每日和 4 个每周的历史备份。如果你恢复其中一个备份，或改为开始新的历史，无法读取的历史会在本机另行保留 28 天；其中的聊天被永久删除时，该副本可能会被提前移除。仍在“最近删除”中的聊天也仍在这些备份中；当它被永久删除时（选择“立即删除”或 30 天期满），也会从每个备份和另行保留的历史中移除（如果 App 在完成前关闭，会在下次启动时完成）。因此，删除的聊天最多只在备份中保留这 30 天。这些备份和另行保留的历史不会进入设备备份。</p>
+    <p>“清空工作区”是另一项操作：它只清除当前图片或声音草稿，转写模式还会移除所选输入的本地副本，不清除已保存的历史和设置。你可以在声音工作区中逐条删除或全部清空转写结果。</p>
+    <p>如果文件清理中断或失败，即使记录已从可见历史中移除，相应文件也可能仍待清理。图片清理可在图片工作区中重试；音频清理会在 App 下次访问其生成音频存储时重试。这些操作不会删除外部原文件，也不会删除已在别处保存、导出或分享的副本。</p>
+    <p>在 iPhone 和 iPad 上删除 App 通常会删除其数据，卸载（Offload）则会保留。在 Mac 上删除 App 可能会留下数据。设备备份可能按你的设置包含 App 数据；模型和未完成下载的文件夹默认不会进入备份；如果你在 iPhone 或 iPad 上开启“设置 &gt; 下载 &gt; 备份和换机时包含模型”，已下载完成和导入的模型（不含未完成的下载）会进入备份，并在换新设备时一起迁移。外部原文件、导出副本、分享副本及系统备份须另行管理。</p>
     <p>如需删除你发给开发者的邮件，请写信至 <a href="mailto:Minimalist.AI@outlook.com">Minimalist.AI@outlook.com</a>。除非因合作协议或法律要求必须保留，这些副本将被删除。</p>
     <h2>儿童</h2>
-    <p>Minimalist AI Pro 是通用工具，并非面向儿童。AI 输出可能不准确或不合适，必要时应由家长或监护人陪同使用。</p>
+    <p>Minimalist AI Pro 是通用工具，并非面向儿童。AI 输出可能不准确或不合适，必要时应由家长或监护人监督使用。</p>
     <h2>更新与联系</h2>
     <p>政策变更时会更新生效日期和公开的政策。如有问题请联系 <a href="mailto:Minimalist.AI@outlook.com">Minimalist.AI@outlook.com</a>。</p>
   </section>
