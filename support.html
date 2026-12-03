@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Minimalist AI Support</title>
-  <meta name="description" content="Get support for Minimalist AI: model setup, local files, privacy-conscious troubleshooting and contact details.">
+  <meta name="description" content="Get support for Minimalist AI: model setup, model servers, dictation, Shortcuts, chat history, privacy-conscious troubleshooting and contact details.">
   <link rel="icon" type="image/png" sizes="1024x1024" href="app-icon.png">
   <link rel="stylesheet" href="site.css">
 </head>
@@ -14,15 +14,49 @@
     <nav aria-label="Information"><a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a><a href="#chinese" lang="zh-Hans">中文版</a></nav>
   </header>
   <h1>Minimalist AI Support</h1>
-  <p>Minimalist AI runs compatible language and vision models locally on iPhone, iPad, and Apple-silicon Mac.</p>
+  <p>Minimalist AI runs compatible language and vision models locally on iPhone, iPad, and Apple-silicon Mac. It can also use Apple’s on-device model on devices with Apple Intelligence, and model servers you add yourself.</p>
+
+  <h2>Getting started</h2>
+  <ul>
+    <li><strong>Get a model:</strong> open Settings › Models &amp; Files, then tap Download Recommended Model, or use Import Model or Vision File. Choose the model in Select Model, or in the model menu at the top of the chat. Models are not included in the app download.</li>
+    <li><strong>Search for models:</strong> at the top of the Recommended Models list, tap Search Models to find GGUF models on Hugging Face (or on ModelScope when Settings › Downloads › Use China Mainland Download Mirror is on). Each file shows whether it fits this device; tap Download. Restricted repositories on Hugging Face need you to accept their access terms and enter a Hugging Face Access Token with read permission, which is saved in this device’s Keychain.</li>
+    <li><strong>LoRA adapters:</strong> put a compatible GGUF LoRA adapter in the same folder as its base model; it loads with that model.</li>
+    <li><strong>Apple Foundation Models:</strong> on devices with Apple Intelligence running iOS, iPadOS or macOS 26 or later, choose Apple Foundation Models in Select Model. It runs on this device and supports text only, without JavaScript or Python tools. If it is unavailable, turn on Apple Intelligence in system Settings › Apple Intelligence &amp; Siri.</li>
+  </ul>
+
+  <h2>Model servers</h2>
+  <p>In Settings › Model Servers, tap Add Server.</p>
+  <ul>
+    <li><strong>On your own network</strong> (such as LM Studio, Ollama or llama.cpp): start the server on the computer and allow access from the local network, choose Local network or custom under Provider, enter its Address and tap Connect and Save. LM Studio uses port 1234 and Ollama port 11434. If the app asks for local network access, allow it; you can change this later in system Settings › Privacy &amp; Security › Local Network.</li>
+    <li><strong>Cloud services</strong> with an OpenAI-compatible API: choose the service under Provider and enter an API key from that provider’s developer platform. A chat app subscription does not include API access. Servers outside your local network must use https.</li>
+    <li><strong>What is sent:</strong> when you chat with a server’s model, that chat’s messages, the text and images of its attachments, the results of the app’s tools in that chat, the names and instructions you set, and the server’s API key go to that server, not to the developer. Other chats and files you did not attach are not sent. Before the first chat with a cloud server, the app asks for your permission (Allow and Send); you can revoke it in Settings › Model Servers. API keys stay in this device’s Keychain.</li>
+  </ul>
+
+  <h2>Dictation, Read Aloud, Shortcuts and Siri</h2>
+  <ul>
+    <li><strong>Dictate:</strong> tap the microphone button (Dictate) in the chat composer, and tap it again to stop. Allow microphone and speech recognition access when asked, or later in system Settings. Speech is recognized on this device, the temporary audio is deleted afterwards, and the text goes into your draft. Some languages are not available for on-device dictation.</li>
+    <li><strong>Read Aloud:</strong> tap the speaker button (Read Aloud) under a reply to hear it with a system voice. Touch and hold the button (or right-click on Mac) to Choose Voice.</li>
+    <li><strong>Shortcuts and Siri:</strong> the app offers Ask, New Chat, Open Chat, Load Model and Unload Model. Ask opens the app and answers with the model selected on this device (a model stored on this device or Apple Foundation Models), never a model server. Questions can be up to 4 KB.</li>
+  </ul>
+
+  <h2>Chats and history</h2>
+  <ul>
+    <li><strong>Continue a reply:</strong> with supported models, tap Continue under a reply, or Resume after an interruption. Each chat keeps its own draft.</li>
+    <li><strong>Duplicate, export and print:</strong> touch and hold a chat in Local History (or right-click on Mac) for Duplicate and Export…. A chat exports as a Chat Transfer File, Markdown, Plain Text or PDF, or can be printed with Print…. Chat Transfer at the top of Local History exports all chats or imports chats.</li>
+    <li><strong>Recently Deleted:</strong> deleted chats and their attachments stay in Recently Deleted at the bottom of Local History for 30 days. Open it to Restore a chat or Delete Now; after 30 days they are deleted for good.</li>
+    <li><strong>Recover chat history:</strong> the app keeps up to 24 hourly, 7 daily and 4 weekly backups of chat history on this device. If chat history can’t be read, Recover Chat History opens (it also stays in Local History): choose a backup to restore, or Start New History. The unreadable file is kept beside it for up to 28 days.</li>
+    <li><strong>PDFs:</strong> the app reads each page’s text and recognizes scanned pages on this device, so text-only models can use PDF text too.</li>
+  </ul>
 
   <h2>Before contacting support</h2>
   <ul>
     <li>Confirm that the model is fully downloaded or imported and selected.</li>
-    <li>For vision, confirm that the main model and matching projector are paired.</li>
+    <li>For vision, confirm that the main model and matching vision file are paired.</li>
     <li>Make sure enough storage is available for the download and temporary verification file.</li>
-    <li>Try the smallest recommended model for the device's memory tier.</li>
-    <li>Record the app version, device and OS, model filename, and exact error.</li>
+    <li>Try the smallest recommended model for the device’s memory tier.</li>
+    <li>On iPhone and iPad, Settings › Downloads › Allow Cellular and Metered Connections (on by default) controls whether model downloads may use cellular data; a change also applies to downloads already running.</li>
+    <li>For a model server, check that the server is running and reachable from this device, and that its API key is valid.</li>
+    <li>Record the app version, device and OS, model filename or server, and exact error.</li>
   </ul>
 
   <h2>Privacy when reporting a problem</h2>
@@ -33,14 +67,44 @@
   <p><a href="privacy.html">Privacy Policy</a></p>
   <section id="chinese" class="translation" lang="zh-Hans">
     <h1>Minimalist AI 使用支持</h1>
-    <p>Minimalist AI 可在 iPhone、iPad 和 Apple 芯片 Mac 上本地运行兼容的语言与视觉模型。</p>
+    <p>Minimalist AI 可在 iPhone、iPad 和 Apple 芯片 Mac 上本地运行兼容的语言与视觉模型；在支持 Apple 智能的设备上也可使用 Apple 的端侧模型，还可以使用你自己添加的模型服务器。</p>
+    <h2>开始使用</h2>
+    <ul>
+      <li><strong>获取模型：</strong>打开设置 › 模型与文件，点“下载推荐模型”，或使用“导入模型或视觉文件”。在“选择模型”或聊天顶部的模型菜单中选择模型。App 下载不包含模型。</li>
+      <li><strong>搜索模型：</strong>在“推荐模型”列表顶部点“搜索模型”，即可在 Hugging Face 上查找 GGUF 模型（开启设置 › 下载 › “使用中国大陆下载通道”时改用 ModelScope）。每个文件都会显示是否适合此设备，点“下载”即可。Hugging Face 上的受限仓库需要先接受访问条款，再输入具有读取权限的“Hugging Face 访问令牌”，令牌保存在此设备的钥匙串中。</li>
+      <li><strong>LoRA 适配器：</strong>把兼容的 GGUF LoRA 适配器放在其基础模型所在的文件夹中，它会随该模型一起加载。</li>
+      <li><strong>Apple 基础模型：</strong>在支持 Apple 智能、运行 iOS、iPadOS 或 macOS 26 及以上版本的设备上，可在“选择模型”中选择“Apple 基础模型”。它在本机运行，仅支持文字，不提供 JavaScript 或 Python 工具。如果无法使用，请在系统设置的“Apple 智能与 Siri”中开启 Apple 智能。</li>
+    </ul>
+    <h2>模型服务器</h2>
+    <p>在设置 › 模型服务器中点“添加服务器”。</p>
+    <ul>
+      <li><strong>你自己网络中的服务器</strong>（例如 LM Studio、Ollama、llama.cpp）：在电脑上启动服务器并允许局域网访问，在“提供方”中选择“局域网或自定义”，填写“地址”后点“连接并保存”。LM Studio 使用端口 1234，Ollama 使用端口 11434。App 请求本地网络权限时请允许；之后也可以在系统“设置 › 隐私与安全性 › 本地网络”中更改。</li>
+      <li><strong>云端服务</strong>（兼容 OpenAI 接口）：在“提供方”中选择该服务，并填入你在该提供方开发者平台获取的 API 密钥。聊天 App 的订阅不包含 API 访问权限。局域网以外的服务器必须使用 https。</li>
+      <li><strong>会发送什么：</strong>用服务器的模型聊天时，该聊天中的消息、附件的文字和图片、该聊天中 App 工具的结果、你设置的名字和指令，以及该服务器的 API 密钥会发送到该服务器，不会发送给开发者。其他聊天和你没有附加的文件不会发送。首次用云端服务器聊天前，App 会先征求你的同意（“允许并发送”），之后可在设置 › 模型服务器中撤销。API 密钥只保存在本设备的钥匙串中。</li>
+    </ul>
+    <h2>听写、朗读、快捷指令和 Siri</h2>
+    <ul>
+      <li><strong>听写：</strong>在聊天输入区点麦克风按钮（“听写”），再点一次即停止。系统询问时请允许使用麦克风和语音识别，也可以之后在系统设置中开启。语音在本机识别，结束后删除临时录音，文字放入草稿。部分语言无法使用本机听写。</li>
+      <li><strong>朗读：</strong>点回复下方的扬声器按钮（“朗读”），用系统声音朗读；按住该按钮（Mac 上右键点按）可“选择声音”。</li>
+      <li><strong>快捷指令和 Siri：</strong>App 提供“询问”“新聊天”“打开聊天”“加载模型”和“卸载模型”。“询问”会打开 App，并用本机所选的模型（储存在此设备上的模型或 Apple 基础模型）回答，不会使用模型服务器。问题大小不超过 4 KB。</li>
+    </ul>
+    <h2>聊天与历史</h2>
+    <ul>
+      <li><strong>继续生成：</strong>使用支持的模型时，可在回复下方点“继续生成”，中断后可点“恢复生成”。每个聊天单独保留草稿。</li>
+      <li><strong>复制、导出和打印：</strong>在“本地历史”中按住聊天（Mac 上右键点按），可选择“复制聊天”和“导出…”。单个聊天可导出为聊天传输文件、Markdown、纯文本或 PDF，也可用“打印…”打印。“本地历史”顶部的“聊天传输”可导出所有聊天或导入聊天。</li>
+      <li><strong>最近删除：</strong>删除的聊天及其附件会在“本地历史”底部的“最近删除”中保留 30 天。打开后可“恢复”或“立即删除”；30 天后会永久删除。</li>
+      <li><strong>恢复聊天历史：</strong>App 会在本机保留最多 24 个每小时、7 个每日和 4 个每周的聊天历史备份。如果聊天历史无法读取，会打开“恢复聊天历史”（也会保留在“本地历史”中）：选择一个备份恢复，或选择“开始新的历史”。无法读取的文件会在旁边保留最多 28 天。</li>
+      <li><strong>PDF：</strong>App 在本机读取每页文字，并识别扫描页面，纯文本模型也能使用 PDF 中的文字。</li>
+    </ul>
     <h2>联系前可先检查</h2>
     <ul>
       <li>确认模型已经完整下载或导入，并已在设置中选择。</li>
-      <li>使用视觉功能时，确认主模型与对应的视觉投影文件匹配。</li>
+      <li>使用视觉功能时，确认主模型与对应的视觉文件匹配。</li>
       <li>确认设备存储足够容纳下载文件及临时校验文件。</li>
       <li>如果设备内存不足，可尝试符合设备内存级别的较小推荐模型。</li>
-      <li>记录 App 版本、设备与系统版本、模型文件名及完整错误提示。</li>
+      <li>在 iPhone 和 iPad 上，设置 › 下载 › “允许蜂窝及按流量计费的连接”（默认开启）决定模型下载是否可以使用蜂窝网络；更改也会应用到正在进行的下载。</li>
+      <li>使用模型服务器时，确认服务器正在运行、此设备可以连接，且 API 密钥有效。</li>
+      <li>记录 App 版本、设备与系统版本、模型文件名或服务器及完整错误提示。</li>
     </ul>
     <h2>保护隐私</h2>
     <p>请勿发送私人聊天、机密文档、模型文件、密码或 API 密钥。通常只需不含敏感信息的复现步骤和错误截图。</p>
